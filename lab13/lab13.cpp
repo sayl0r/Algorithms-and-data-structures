@@ -27,7 +27,7 @@ public:
     // Объединение двух множеств
     bool unite(int x, int y) {
         int rx = find(x), ry = find(y);
-        if (rx == ry) return false; // Уже в одной компоненте связности (будет цикл)
+        if (rx == ry) return false;
         
         // Объединяем меньшее дерево к большему
         if (r[rx] < r[ry]) swap(rx, ry);
@@ -52,12 +52,9 @@ public:
         edges.push_back({u, v, w});
     }
 
-    // ==========================================
     // АЛГОРИТМ ПРИМА (с priority_queue, для дробных весов)
-    // ==========================================
     double prim() {
         vector<bool> inMST(V, false); // Посещена ли вершина
-        // Min-heap: хранит пары {вес, вершина}
         priority_queue<pair<double, int>, vector<pair<double, int>>, greater<>> pq;
         double total = 0;
         
@@ -77,9 +74,7 @@ public:
         return total;
     }
 
-    // ==========================================
     // АЛГОРИТМ КРАСКАЛА (с DSU)
-    // ==========================================
     double kruskal(vector<Edge> e) {
         sort(e.begin(), e.end()); // Сортируем рёбра по возрастанию веса
         DSU dsu(V); 
@@ -87,7 +82,7 @@ public:
         int used = 0; // Счетчик добавленных рёбер
         
         for (auto& edge : e) {
-            if (dsu.unite(edge.u, edge.v)) { // Если не образует цикл
+            if (dsu.unite(edge.u, edge.v)) {
                 total += edge.w;
                 if (++used == V - 1) break; // В MST всегда V-1 ребер
             }
@@ -95,9 +90,7 @@ public:
         return total;
     }
 
-    // ==========================================
-    // ВТОРОЕ МИНИМАЛЬНОЕ MST (Доп. задание 12 варианта)
-    // ==========================================
+    // ВТОРОЕ МИНИМАЛЬНОЕ MST (Доп. задание)
     double secondMST() {
         double first = kruskal(edges); // Вес первого MST
         double second = 1e9; // Ищем минимальное из оставшихся
